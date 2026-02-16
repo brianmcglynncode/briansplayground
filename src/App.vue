@@ -1,7 +1,20 @@
 <script setup>
-import { ref } from 'vue';
+import { ref, onMounted } from 'vue';
 import AppCard from './components/AppCard.vue';
+import LoginView from './components/LoginView.vue';
 import { Rocket } from 'lucide-vue-next';
+
+const isAuthenticated = ref(false);
+
+onMounted(() => {
+  if (localStorage.getItem('playground_auth') === 'true') {
+    isAuthenticated.value = true;
+  }
+});
+
+const handleLoginSuccess = () => {
+  isAuthenticated.value = true;
+};
 
 const apps = ref([
   {
@@ -12,6 +25,8 @@ const apps = ref([
     icon: 'Mic2',
     color: '#4ade80' // Green
   },
+  {
+    id: 2,
     title: 'Log Analyser',
     description: 'WebRTC Log Analyser. Deep dive into connection statistics and errors.',
     url: 'https://clientloganalyzer.up.railway.app/',
@@ -34,7 +49,11 @@ const apps = ref([
     <div class="bg-grad-1"></div>
     <div class="bg-grad-2"></div>
     
-    <div class="center-wrapper">
+    <!-- Login Screen -->
+    <LoginView v-if="!isAuthenticated" @login-success="handleLoginSuccess" />
+
+    <!-- Main Dashboard -->
+    <div v-else class="center-wrapper">
       <header class="header">
         <div class="brand">
           <div class="logo-box">
@@ -52,11 +71,11 @@ const apps = ref([
           v-bind="app"
         />
       </main>
+      
+      <footer class="footer">
+        <p>© 2026 Brian's Playground. Deployed on Railway.</p>
+      </footer>
     </div>
-
-    <footer class="footer">
-      <p>© 2026 Brian's Playground. Deployed on Railway.</p>
-    </footer>
   </div>
 </template>
 
@@ -83,6 +102,12 @@ const apps = ref([
   width: 100%;
   max-width: 1200px;
   z-index: 10;
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 /* Dynamic Backgrounds */
@@ -171,11 +196,11 @@ h1 {
 }
 
 .footer {
-  position: absolute;
-  bottom: 20px;
-  width: 100%;
+  margin-top: auto;
   color: rgba(255, 255, 255, 0.3);
   font-size: 0.9rem;
   text-align: center;
+  width: 100%;
+  padding-top: 40px;
 }
 </style>
