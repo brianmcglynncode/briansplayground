@@ -3,38 +3,30 @@ import { ref } from 'vue';
 import AppCard from './components/AppCard.vue';
 import { Rocket } from 'lucide-vue-next';
 
-// Placeholder Apps - User will update URLs later
+// Placeholder Apps
 const apps = ref([
   {
     id: 1,
-    title: 'Legislate',
+    title: 'Shure Controller',
     description: 'Advanced SHURE MXW conferencing control system for legislative environments.',
-    url: 'https://shureui-production.up.railway.app', // Placeholder, user will likely update
-    icon: 'Mic2', // Lucide icon name
+    url: 'https://shureui-production.up.railway.app',
+    icon: 'Mic2',
     color: '#4ade80' // Green
   },
   {
     id: 2,
-    title: 'Executive Dashboard',
-    description: 'Coming Soon: Real-time analytics and KPI monitoring for executive meetings.',
+    title: 'Log Analyser',
+    description: 'WebRTC Log Analyser. Deep dive into connection statistics and errors.',
     url: '#',
-    icon: 'BarChart3',
-    color: '#818cf8' // Indigo
-  },
-  {
-    id: 3,
-    title: 'Translation Bridge',
-    description: 'Coming Soon: Real-time multi-language translation service for global conferences.',
-    url: '#',
-    icon: 'Languages',
+    icon: 'FileSearch',
     color: '#f472b6' // Pink
   },
   {
-    id: 4,
-    title: 'Teams Interop',
-    description: 'Coming Soon: Seamless integration with Microsoft Teams for hybrid meetings.',
+    id: 3,
+    title: 'PSTN -> SIP',
+    description: 'A bridge from PSTN to SIP. Seamless telephony integration.',
     url: '#',
-    icon: 'Video',
+    icon: 'PhoneForwarded',
     color: '#60a5fa' // Blue
   }
 ]);
@@ -45,23 +37,25 @@ const apps = ref([
     <div class="bg-grad-1"></div>
     <div class="bg-grad-2"></div>
     
-    <header class="header">
-      <div class="brand">
-        <div class="logo-box">
-          <Rocket :size="28" color="#fff" />
+    <div class="content-box">
+      <header class="header">
+        <div class="brand">
+          <div class="logo-box">
+            <Rocket :size="28" color="#fff" />
+          </div>
+          <h1>Brian's Playground</h1>
         </div>
-        <h1>Brian's Playground</h1>
-      </div>
-      <p class="subtitle">Launchpad for innovative web applications & prototypes.</p>
-    </header>
+        <p class="subtitle">Launchpad for innovative web applications & prototypes.</p>
+      </header>
 
-    <main class="grid-container">
-      <AppCard 
-        v-for="app in apps" 
-        :key="app.id"
-        v-bind="app"
-      />
-    </main>
+      <main class="grid-container">
+        <AppCard 
+          v-for="app in apps" 
+          :key="app.id"
+          v-bind="app"
+        />
+      </main>
+    </div>
 
     <footer class="footer">
       <p>© 2026 Brian's Playground. Deployed on Railway.</p>
@@ -72,13 +66,25 @@ const apps = ref([
 <style scoped>
 .playground-container {
   min-height: 100vh;
-  width: 100%;
-  padding: 60px 20px;
+  width: 100vw; /* Force full viewport width */
   display: flex;
   flex-direction: column;
-  align-items: center;
-  overflow-x: hidden;
+  align-items: center; /* Helper for horizontal centering */
+  justify-content: center; /* Helper for vertical centering */
   position: relative;
+  overflow-x: hidden;
+  padding: 40px 20px;
+  box-sizing: border-box;
+}
+
+.content-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Center children horizontally */
+  justify-content: center;
+  width: 100%;
+  max-width: 1200px;
+  z-index: 10;
 }
 
 /* Dynamic Backgrounds */
@@ -111,8 +117,11 @@ const apps = ref([
 
 .header {
   text-align: center;
-  margin-bottom: 80px;
-  z-index: 10;
+  margin-bottom: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
 }
 
 .brand {
@@ -139,6 +148,7 @@ h1 {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   letter-spacing: -0.03em;
+  text-align: center;
 }
 
 .subtitle {
@@ -147,21 +157,28 @@ h1 {
   font-weight: 500;
   max-width: 600px;
   margin: 0 auto;
+  text-align: center;
 }
 
 .grid-container {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center; /* Centers items horizontally */
   gap: 32px;
   width: 100%;
-  max-width: 1200px;
-  z-index: 10;
-  padding-bottom: 60px;
+}
+
+.grid-container > * {
+  flex: 0 1 340px;
+  max-width: 340px; /* Prevent huge cards */
 }
 
 .footer {
-  margin-top: auto;
+  position: absolute;
+  bottom: 20px;
   color: rgba(255, 255, 255, 0.3);
   font-size: 0.9rem;
+  text-align: center;
+  width: 100%;
 }
 </style>
