@@ -3,21 +3,18 @@ import { ref } from 'vue';
 import AppCard from './components/AppCard.vue';
 import { Rocket } from 'lucide-vue-next';
 
-// Placeholder Apps
 const apps = ref([
   {
     id: 1,
     title: 'Shure Controller',
     description: 'Advanced SHURE MXW conferencing control system for legislative environments.',
-    url: 'https://shureui-production.up.railway.app',
+    url: 'https://shureui.up.railway.app/',
     icon: 'Mic2',
     color: '#4ade80' // Green
   },
-  {
-    id: 2,
     title: 'Log Analyser',
     description: 'WebRTC Log Analyser. Deep dive into connection statistics and errors.',
-    url: '#',
+    url: 'https://clientloganalyzer.up.railway.app/',
     icon: 'FileSearch',
     color: '#f472b6' // Pink
   },
@@ -25,7 +22,7 @@ const apps = ref([
     id: 3,
     title: 'PSTN -> SIP',
     description: 'A bridge from PSTN to SIP. Seamless telephony integration.',
-    url: '#',
+    url: 'https://legislatevoice.up.railway.app/',
     icon: 'PhoneForwarded',
     color: '#60a5fa' // Blue
   }
@@ -37,7 +34,7 @@ const apps = ref([
     <div class="bg-grad-1"></div>
     <div class="bg-grad-2"></div>
     
-    <div class="content-box">
+    <div class="center-wrapper">
       <header class="header">
         <div class="brand">
           <div class="logo-box">
@@ -66,22 +63,23 @@ const apps = ref([
 <style scoped>
 .playground-container {
   min-height: 100vh;
-  width: 100vw; /* Force full viewport width */
+  width: 100vw;
   display: flex;
   flex-direction: column;
-  align-items: center; /* Helper for horizontal centering */
-  justify-content: center; /* Helper for vertical centering */
+  align-items: center;
+  justify-content: center;
   position: relative;
   overflow-x: hidden;
   padding: 40px 20px;
   box-sizing: border-box;
 }
 
-.content-box {
+.center-wrapper {
   display: flex;
   flex-direction: column;
-  align-items: center; /* Center children horizontally */
+  align-items: center;
   justify-content: center;
+  flex: 1;
   width: 100%;
   max-width: 1200px;
   z-index: 10;
@@ -121,7 +119,6 @@ const apps = ref([
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 100%;
 }
 
 .brand {
@@ -163,22 +160,22 @@ h1 {
 .grid-container {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center; /* Centers items horizontally */
+  justify-content: center;
   gap: 32px;
   width: 100%;
 }
 
 .grid-container > * {
   flex: 0 1 340px;
-  max-width: 340px; /* Prevent huge cards */
+  max-width: 380px;
 }
 
 .footer {
   position: absolute;
   bottom: 20px;
+  width: 100%;
   color: rgba(255, 255, 255, 0.3);
   font-size: 0.9rem;
   text-align: center;
-  width: 100%;
 }
 </style>
